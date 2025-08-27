@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <div class="row">
+        <div class="col-8 offset-2 align-items-center">
+          <form id="multiply-form">
+            <h1 class="mt-5">Multiplique 2 numeros</h1>
+            <div class="mb-3">
+              <label for="num1" class="form-label">Numero 1</label>
+              <input type="text" class="form-control" id="num1" name="num1" />
+            </div>
+            <div class="mb-3">
+              <label for="num2" class="form-label">Numero 2</label>
+              <input type="text" class="form-control" id="num2" name="num2" />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Multiplicar</button>
+          </form>
+          <h6 class="mt-4" id="resultado">El resultado es:</h6>
+        </div>
+      </div>
+    </div>
+    <script>
+      const formulario = document.getElementById("multiply-form");
+      const resultado = document.getElementById("resultado");
+      formulario.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const num1 = document.querySelector("#num1").value;
+        const num2 = document.querySelector("#num2").value;
+        console.log("num 1 es: ", num1, "num 2 es : ", num2);
+        fetch(`/multiply?num1=${num1}&num2=${num2}`)
+          .then((response) => response.json())
+          .then((data) => {
+            resultado.textContent = `El resultado es : ${data.resultado}`;
+          })
+          .catch((error) => {
+            resultado.textContent = `Ha ocurrido un error: ${error.message}`;
+            console.log(`El error es: ${error}`);
+          });
+      });
+    </script>
+  </body>
+</html>
